@@ -1,0 +1,79 @@
+{
+  "real_chain_blocks": 20,
+  "real_chain_valid": true,
+  "real_chain_storage_kb": 20.337890625,
+  "avg_append_ms_k4": 0.04801499944733223,
+  "fl_train_ms_per_round": 1377.6276435000045,
+  "ledger_overhead_percent_of_train": 0.00348533942926299,
+  "sample_genesis_block_hash": "da784703a1bd5d64bfc4fd5b0d17ec8553c0a46319d22d7fa4458c7365693098",
+  "sample_latest_block_hash": "b6affecb36dc970234fcca03d4ff6d5981280bd12c87f152547702e7c94dcb16",
+  "sample_latest_merkle_root": "b5dcdc27f180f4074d72e5cfd0033528527d95bf556e629d20b13c17f7ca8765",
+  "scalability_benchmarks": [
+    {
+      "num_parties": 4,
+      "num_blocks": 20,
+      "avg_append_ms_per_round": 0.041339999552292284,
+      "merkle_proof_depth": 2,
+      "merkle_proof_bytes": 190,
+      "avg_proof_verify_us": 1.5594999968016054,
+      "total_ledger_kb_20_rounds": 19.74609375
+    },
+    {
+      "num_parties": 16,
+      "num_blocks": 20,
+      "avg_append_ms_per_round": 0.19566999999369727,
+      "merkle_proof_depth": 4,
+      "merkle_proof_bytes": 380,
+      "avg_proof_verify_us": 2.9689999973925296,
+      "total_ledger_kb_20_rounds": 54.99609375
+    },
+    {
+      "num_parties": 64,
+      "num_blocks": 20,
+      "avg_append_ms_per_round": 0.5760900001405389,
+      "merkle_proof_depth": 6,
+      "merkle_proof_bytes": 570,
+      "avg_proof_verify_us": 4.353999993327307,
+      "total_ledger_kb_20_rounds": 196.46484375
+    },
+    {
+      "num_parties": 256,
+      "num_blocks": 20,
+      "avg_append_ms_per_round": 2.2697900009006844,
+      "merkle_proof_depth": 8,
+      "merkle_proof_bytes": 760,
+      "avg_proof_verify_us": 5.84549999985029,
+      "total_ledger_kb_20_rounds": 765.38671875
+    }
+  ],
+  "tamper_detection_tests": [
+    {
+      "attack_scenario": "A. 伪造客户端审计泄露值",
+      "attack_type": "modify_metric",
+      "trials": 25,
+      "detected": 25,
+      "detection_rate": 1.0
+    },
+    {
+      "attack_scenario": "B. 替换全局模型权重指纹",
+      "attack_type": "modify_model_hash",
+      "trials": 25,
+      "detected": 25,
+      "detection_rate": 1.0
+    },
+    {
+      "attack_scenario": "C. 伪造中间区块并重算本块哈希",
+      "attack_type": "recompute_single_block",
+      "trials": 25,
+      "detected": 25,
+      "detection_rate": 1.0
+    },
+    {
+      "attack_scenario": "D. 删除高风险客户端审计记录",
+      "attack_type": "delete_record",
+      "trials": 25,
+      "detected": 25,
+      "detection_rate": 1.0
+    }
+  ]
+}

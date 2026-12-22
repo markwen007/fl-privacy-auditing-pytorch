@@ -1,0 +1,58 @@
+{
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "torch_version": "2.11.0+cu128",
+    "dataset": "CIFAR-10 (ResNet-56, 4500 train / 15000 total audit samples)"
+  },
+  "baseline_local_train_sec": 1.2266920999997335,
+  "methods": [
+    {
+      "name": "Local Training (1 Epoch)",
+      "sec_per_round": 1.2266920999997335,
+      "efficiency_ratio": 1.0,
+      "peak_vram_mb": 981.8916015625,
+      "note": "单客户端标准 FedAvg 本地训练 1 轮基准"
+    },
+    {
+      "name": "FTA (Online Slope Audit)",
+      "sec_per_round": 1.036308609999469,
+      "eval_sec": 1.033762119999301,
+      "slope_cpu_ms": 2.546490000167978,
+      "efficiency_ratio": 0.8447992858189061,
+      "peak_vram_mb": 606.12890625,
+      "note": "仅需前向评估非成员集 + 毫秒级矩阵斜率计算，零重训"
+    },
+    {
+      "name": "LiRA (16 Ref Models)",
+      "sec_per_round": 38.96157599997241,
+      "efficiency_ratio": 31.76149581462282,
+      "peak_vram_mb": 999.16943359375,
+      "note": "每轮在线微调 16 个参考模型 (8 IN + 8 OUT)"
+    },
+    {
+      "name": "KTA (16 Ref + KL Distil)",
+      "sec_per_round": 45.677190400019754,
+      "efficiency_ratio": 37.23606795872385,
+      "peak_vram_mb": 1047.22998046875,
+      "note": "每轮在线微调 16 个带 KL 散度蒸馏正则的参考模型"
+    },
+    {
+      "name": "Merlin (100 Perturbations)",
+      "sec_per_round": 142.29637540000112,
+      "efficiency_ratio": 116.00007483543102,
+      "peak_vram_mb": 612.8154296875,
+      "note": "每样本 100 次高斯噪声扰动前向推理"
+    },
+    {
+      "name": "Per-Sample Gradient (Nasr/Li)",
+      "sec_per_round": 182.9511328122635,
+      "efficiency_ratio": 149.14185296563272,
+      "peak_vram_mb": 425.69873046875,
+      "per_sample_ms": 12.196742187484233,
+      "note": "逐样本反向传播计算单样本梯度范数/余弦相似度"
+    }
+  ],
+  "speedup_fta_vs_grad": 176.54116838067884,
+  "speedup_fta_vs_merlin": 137.31081072468754,
+  "speedup_fta_vs_kta16": 44.07682225089605
+}
